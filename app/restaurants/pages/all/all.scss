@@ -1,0 +1,52 @@
+@use "../../../styles/global.scss";
+
+section {
+  display: flex;
+  gap: 1.5rem;
+  padding: 3rem 0;
+  font-weight: bold;
+  max-width: 900px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+  justify-content: center;
+
+  p {
+    margin-bottom: 10px;
+  }
+  .restaurant-box {
+    border: 2px solid global.$primary-color;
+    border-radius: 10px;
+    display: flex;
+
+    flex-basis: 400px;
+    padding: 1rem;
+    gap: 10px;
+
+    .restaurant-picture {
+      height: 120px;
+      width: 150px;
+      border-radius: 10px;
+    }
+    div {
+      &:last-of-type {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+      }
+    }
+    .capacity {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      margin-top: auto;
+      margin-bottom: 0;
+    }
+    .deleteBtn {
+      background-color: global.$warn-color;
+      transition: opacity 0.1 ease-in-out;
+      &:hover {
+        opacity: 0.9;
+      }
+    }
+  }
+}

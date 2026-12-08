@@ -45,7 +45,13 @@ button {
     opacity: 0.9;
   }
 }
-
+image {
+  max-width: 100%;
+  height: auto;
+}
+p {
+  margin: 0;
+}
 .navbar {
   background-color: $primary-color;
   padding: 10px;
