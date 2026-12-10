@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Restaurants</title>
+    <link rel="stylesheet" href="./new.scss" />
+    <script type="module" src="./new.ts"></script>
+  </head>
+  <body>
+    <nav class="navbar">
+      <ul class="nav-list">
+        <li class="nav-item"><a href="../../../index.html">Home</a></li>
+        <li class="nav-item" id="login">
+          <a href="../../../users/pages/login.html">Login</a>
+        </li>
+        <li class="nav-item" id="logout">
+          <a href="../../../index.html">Logout</a>
+        </li>
+      </ul>
+    </nav>
+    <div class="formBox">
+      <form id="restaurantForm">
+        <div>
+          <label for="name">Naziv:</label>
+          <input type="text" id="name" name="name" required />
+        </div>
+        <div>
+          <label for="description">Opis:</label>
+          <input type="text" name="description" id="description"></input>
+        </div>
+        <div>
+          <label for="capacity">Kapacitet:</label>
+          <input type="number" id="capacity" name="capacity" required />
+        </div>
+        <div>
+          <label for="image">Slika (URL):</label>
+          <input type="text" id="image" name="image" required />
+          
+        </div>
+        <div>
+          <label for="longitude">Longitude:</label>
+          <input type="number" id="longitude" name="longitude" required />
+        </div>
+        <div>
+          <label for="latitude">Latitude:</label>
+          <input type="number" id="latitude" name="latitude" required />
+        </div>
+      </form>
+      <button type="submit" id="submit">Submit</button>
+    </div>
+  </body>
+</html>
