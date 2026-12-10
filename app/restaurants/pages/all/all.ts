@@ -13,6 +13,8 @@ const initializeContent = (restaurant: Restaurant): void => {
   const name = document.createElement("p") as HTMLParagraphElement;
   const description = document.createElement("p") as HTMLParagraphElement;
   const capacity = document.createElement("p") as HTMLParagraphElement;
+  const btnDiv = document.createElement("div") as HTMLDivElement;
+  const editBtn = document.createElement("button") as HTMLButtonElement;
   const deleteBtn = document.createElement("button") as HTMLButtonElement;
 
   picture.classList.add("restaurant-picture");
@@ -20,6 +22,8 @@ const initializeContent = (restaurant: Restaurant): void => {
   name.classList.add("name");
   description.classList.add("description");
   capacity.classList.add("capacity");
+  btnDiv.classList.add("btnDiv");
+  editBtn.classList.add("editBtn");
   deleteBtn.classList.add("deleteBtn");
 
   picture.src = restaurant.imageUrl;
@@ -27,6 +31,11 @@ const initializeContent = (restaurant: Restaurant): void => {
   name.textContent = restaurant.name;
   description.textContent = restaurant.description;
   capacity.textContent = "Kapacitet: " + restaurant.capacity.toString();
+
+  editBtn.textContent = "Izmeni";
+  editBtn.addEventListener("click", () => {
+    window.location.href = "../new/index.html?id=" + restaurant.id;
+  });
 
   deleteBtn.textContent = "Ukloni";
   deleteBtn.addEventListener("click", () => {
@@ -38,7 +47,10 @@ const initializeContent = (restaurant: Restaurant): void => {
   secondDiv.appendChild(name);
   secondDiv.appendChild(description);
   secondDiv.appendChild(capacity);
-  capacity.appendChild(deleteBtn);
+
+  btnDiv.appendChild(editBtn);
+  btnDiv.appendChild(deleteBtn);
+  capacity.appendChild(btnDiv);
   restaurantBox.appendChild(firstDiv);
   restaurantBox.appendChild(secondDiv);
   restaurants.appendChild(restaurantBox);

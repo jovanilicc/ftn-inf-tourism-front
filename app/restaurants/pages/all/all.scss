@@ -40,9 +40,23 @@ section {
       align-items: end;
       margin-top: auto;
       margin-bottom: 0;
+      gap: 10px;
+    }
+    .btnDiv {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-width: 100px;
     }
     .deleteBtn {
       background-color: global.$warn-color;
+      transition: opacity 0.1 ease-in-out;
+      &:hover {
+        opacity: 0.9;
+      }
+    }
+    .editBtn {
+      background-color: global.$primary-color;
       transition: opacity 0.1 ease-in-out;
       &:hover {
         opacity: 0.9;

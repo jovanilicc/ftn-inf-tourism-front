@@ -26,6 +26,25 @@ export class RestaurantService {
       });
   }
 
+  getById(id: string): Promise<Restaurant> {
+    return fetch(`${this.apiUrl}/${id}`)
+      .then((response) => {
+        if (!response.ok) {
+          return response.text().then((errorMessage) => {
+            throw { status: response.status, message: errorMessage };
+          });
+        }
+        return response.json();
+      })
+      .then((restaurant: Restaurant) => {
+        return restaurant;
+      })
+      .catch((error) => {
+        console.error("Error:", error.status);
+        throw error;
+      });
+  }
+
   add(newRestaurant: Restaurant): Promise<Restaurant> {
     return fetch(this.apiUrl, {
       method: "POST",
@@ -47,6 +66,29 @@ export class RestaurantService {
       })
       .catch((error) => {
         console.error("Login error:", error.message);
+        throw error;
+      });
+  }
+
+  update(id: string, restaurant: Restaurant): Promise<Restaurant> {
+    return fetch(`${this.apiUrl}/${id}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(restaurant),
+    })
+      .then((response) => {
+        if (!response.ok) {
+          return response.text().then((errorMessage) => {
+            throw { status: response.status, message: errorMessage };
+          });
+        }
+        return response.json();
+      })
+      .then((restaurant: Restaurant) => {
+        return restaurant;
+      })
+      .catch((error) => {
+        console.error("Error:", error.status);
         throw error;
       });
   }

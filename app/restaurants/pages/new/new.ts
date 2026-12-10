@@ -4,6 +4,36 @@ import { RestaurantService } from "../../service/restaurant.service";
 const restaurantService = new RestaurantService();
 const submitBtn = document.getElementById("submit") as HTMLButtonElement;
 
+const populateForm = () => {
+  const urlParams = new URLSearchParams(window.location.search);
+  const id = urlParams.get("id");
+  if (!id) {
+    return;
+  }
+
+  restaurantService
+    .getById(id)
+    .then((restaurant) => {
+      (document.querySelector("#name") as HTMLInputElement).value =
+        restaurant.name;
+      (document.querySelector("#description") as HTMLInputElement).value =
+        restaurant.description;
+      (document.querySelector("#capacity") as HTMLInputElement).value =
+        restaurant.capacity.toString();
+
+      (document.querySelector("#image") as HTMLInputElement).value =
+        restaurant.imageUrl;
+
+      (document.querySelector("#longitude") as HTMLInputElement).value =
+        restaurant.longitude.toString();
+      (document.querySelector("#latitude") as HTMLInputElement).value =
+        restaurant.latitude.toString();
+    })
+    .catch((error) => {
+      console.error(error.status, error.text);
+    });
+};
+
 const handleSubmit = (event: Event): void => {
   event.preventDefault();
 
@@ -29,18 +59,28 @@ const handleSubmit = (event: Event): void => {
     ownerId,
   };
 
-  restaurantService
-    .add(restaurant)
-    .then((restaurant) => {
-      console.log(restaurant);
-      window.document.location = "../all/";
-    })
-    .catch((error) => {
-      console.error(
-        "Doslo je do greske prilikom kreiranja novog restorana:",
-        error.message,
-      );
-    });
-};
+  const urlParams = new URLSearchParams(window.location.search);
+  const searchId = urlParams.get("id");
 
+  if (searchId) {
+    restaurantService
+      .update(searchId, restaurant)
+      .then(() => {
+        window.location.href = "../all/";
+      })
+      .catch((error) => {
+        console.error(error.status, error.message);
+      });
+  } else {
+    restaurantService
+      .add(restaurant)
+      .then(() => {
+        window.location.href = "../all/";
+      })
+      .catch((error) => {
+        console.error(error.status, error.message);
+      });
+  }
+};
+populateForm();
 submitBtn.addEventListener("click", handleSubmit);
